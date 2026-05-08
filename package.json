@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "build": "node scripts/write-config.mjs",
+    "dev": "python3 -m http.server 4173",
+    "preview": "python3 -m http.server 4173"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

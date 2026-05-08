@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f2ea" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="JobClock" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <title>JobClock</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">JobClock</p>
+          <h1>Time, tasks, and earnings in one place.</h1>
+        </div>
+        <div class="identity-stack">
+          <label class="identity-picker">
+            <span aria-hidden="true">User</span>
+            <select id="active-user"></select>
+          </label>
+          <form class="quick-user-form" id="user-form">
+            <input id="new-user-name" placeholder="Add user" />
+            <select id="new-user-role" aria-label="New user role">
+              <option value="worker">Worker</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button class="icon-button" type="submit">+</button>
+          </form>
+        </div>
+      </header>
+
+      <section class="mode-panel" id="mode-panel"></section>
+
+      <section class="summary-grid">
+        <article class="stat-card">
+          <div aria-hidden="true">Run</div>
+          <p>Running jobs</p>
+          <strong id="running-jobs">0</strong>
+        </article>
+        <article class="stat-card">
+          <div aria-hidden="true">Open</div>
+          <p>Needs doing</p>
+          <strong id="open-jobs">0</strong>
+        </article>
+      </section>
+
+      <section class="worker-summary" id="worker-summary" aria-label="Worker totals"></section>
+
+      <section class="sync-strip" aria-live="polite">
+        <strong id="data-mode">Local demo</strong>
+        <span id="sync-message"></span>
+      </section>
+
+      <section class="workspace">
+        <form class="job-builder" id="job-form">
+          <div class="section-heading">
+            <span aria-hidden="true">+</span>
+            <h2>Post a job</h2>
+          </div>
+          <input id="job-title" placeholder="Job title" required />
+          <input id="job-client" placeholder="Location / site" />
+          <textarea id="job-description" placeholder="Describe the work"></textarea>
+          <label class="money-input">
+            <span aria-hidden="true">$</span>
+            <input id="job-rate" inputmode="decimal" placeholder="Hourly rate" />
+          </label>
+          <select id="job-chief" aria-label="Chief for job"></select>
+          <select id="job-assignee" aria-label="Assign job"></select>
+          <button class="primary-button" type="submit">
+            <span aria-hidden="true">+</span>
+            Post job
+          </button>
+        </form>
+
+        <section class="job-list">
+          <div class="section-heading">
+            <span aria-hidden="true">Bank</span>
+            <h2>Job bank</h2>
+          </div>
+          <div id="jobs"></div>
+        </section>
+
+        <aside class="admin-panel" id="admin-panel"></aside>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js?v=31"></script>
+  </body>
+</html>
