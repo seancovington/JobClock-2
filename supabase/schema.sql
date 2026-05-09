@@ -51,6 +51,7 @@ create policy "prototype update jobs" on public.jobs for update using (true);
 create policy "prototype read sessions" on public.time_sessions for select using (true);
 create policy "prototype write sessions" on public.time_sessions for insert with check (true);
 create policy "prototype update sessions" on public.time_sessions for update using (true);
+create policy "prototype delete sessions" on public.time_sessions for delete using (true);
 
 insert into public.profiles (id, name, role) values
   ('worker-maya', 'Maya', 'worker'),
